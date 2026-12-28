@@ -79,7 +79,11 @@ export const getSortedNodes = (
             if (
                 importOrder.some((group) => group.includes(TYPES_SPECIAL_WORD))
             ) {
-                nodes = explodeTypeAndValueSpecifiers(nodes);
+                // An import which was split can have the same source as an existing `import type`
+                nodes = mergeNodesWithMatchingImportFlavors(
+                    explodeTypeAndValueSpecifiers(nodes),
+                    { importOrderCombineTypeAndValueImports: false },
+                );
             }
             // sort non-side effect nodes
             const sorted = getSortedNodesByImportOrder(nodes, options);
