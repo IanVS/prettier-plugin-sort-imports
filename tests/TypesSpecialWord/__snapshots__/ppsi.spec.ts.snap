@@ -31,3 +31,16 @@ import type LocalType from "./local-file";
 import type { LocalSpecifierType } from "./local-file";
 
 `;
+
+exports[`merge-exploded-types.ts - typescript-verify > merge-exploded-types.ts 1`] = `
+import type { A } from 'a';
+import { b, type B } from 'a';
+import { c, type C } from './c';
+import type { D } from './c';
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+import type { A, B } from "a";
+import { b } from "a";
+import { c } from "./c";
+import type { C, D } from "./c";
+
+`;
